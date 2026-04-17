@@ -24,11 +24,11 @@ const AboutSection = () => {
     <section
       id="about"
       ref={containerRef}
-      className="py-16 md:py-36 md:py-[var(--px140)] px-6 bg-[#f5f5f7]"
+      className="py-16  md:py-[var(--px140)] px-6 bg-[#f5f5f7]"
     >
       <div className="container mx-auto">
         <div className="md:max-w-[var(--px1200)] ml-auto">
-          <p className="text-2xl md:text-[length:var(--px30)] text-muted-foreground flex flex-wrap !leading-[1.5]">
+          <p className="text-xl md:text-[length:var(--px30)] text-muted-foreground flex flex-wrap !leading-[1.5]">
             {words.map((word, index) => {
               const start = index / words.length;
               const end = start + 0.1;

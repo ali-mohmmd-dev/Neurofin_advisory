@@ -42,9 +42,9 @@ const TestimonialsSection = () => {
   );
 
   return (
-    <section id="testimonials" className="py-10 md:py-24 px-6">
+    <section id="testimonials" className="pt-10 pb-24 md:pt-[var(--px100)] md:pb-[var(--px160)] px-6">
       <div className="container mx-auto">
-        <h2 className="text-3xl md:text-5xl font-medium font-heading text-foreground leading-tight mb-12">
+        <h2 className="sub-heading mb-12">
           What Our<br /> <span className="text-primary">Clients</span> Say
         </h2>
 
@@ -53,12 +53,12 @@ const TestimonialsSection = () => {
             {testimonials.map((t) => (
               <div
                 key={t.name}
-                className="flex-[0_0_100%] sm:flex-[0_0_calc((100%/2)+2rem)] md:flex-[0_0_calc((100%/3)-1rem)]  min-w-0"
+                className="flex-[0_0_calc(100%-3rem)] sm:flex-[0_0_calc((100%/2)+2rem)] md:flex-[0_0_calc((100%/3)-1rem)]  min-w-0"
               >
 
-                <div className=" aspect-[4/6] relative p-6 md:p-16 h-full flex flex-col justify-center">
+                <div className=" aspect-[4/6] relative p-6 md:p-[var(--px60)] h-full flex flex-col justify-center">
                   <video src="/videos/video-gradient.webm" autoPlay loop muted className="w-full h-full z-[-1] absolute top-0 left-0 object-cover" />
-                  <p className="md:text-3xl text-xl text-black font-medium !leading-[1.5] mb-8">
+                  <p className="md:text-[length:var(--px30)] text-base text-black font-medium !leading-[1.5] mb-8">
                     "{t.quote}"
                   </p>
                   <div className="flex items-center gap-3">

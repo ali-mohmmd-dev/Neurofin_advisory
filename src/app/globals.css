@@ -275,3 +275,15 @@ html {
     padding-right: 0px;
   }
 }
+
+.sub-heading {
+  @apply text-3xl md:text-[length:var(--px50)] font-medium font-heading text-foreground leading-tight;
+}
+
+.third-heading {
+  @apply text-lg md:text-[length:var(--px20)] font-medium font-heading text-foreground;
+}
+
+.pera {
+  @apply text-base md:text-[length:var(--px16)] text-muted-foreground leading-relaxed;
+}

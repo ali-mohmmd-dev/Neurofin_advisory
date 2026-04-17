@@ -15,9 +15,9 @@ const services = [
 
 const ServicesSection = () => {
   return (
-    <section id="services" className="pb-12 pt-16 md:pb-10 md:pt-36 px-6">
+    <section id="services" className="pb-12 pt-16 md:pb-[var(--px100)] md:pt-[var(--px140)] px-6">
       <div className="container mx-auto">
-        <h2 className="text-3xl md:text-5xl font-medium font-heading text-foreground leading-tight mb-6">
+        <h2 className="sub-heading mb-6">
           Solutions That<br />
           <span className="text-primary">Drive Results</span>
         </h2>
@@ -30,10 +30,10 @@ const ServicesSection = () => {
                 key={service.title}
                 className={`py-6 border-t border-line ${index === services.length - 1 ? "border-b" : ""}`}
               >
-                <h3 className="text-xl font-medium font-heading text-foreground mb-2">
+                <h3 className="third-heading mb-2">
                   {service.title}
                 </h3>
-                <p className="text-md text-muted-foreground leading-relaxed max-w-[500px]">
+                <p className="pera md:max-w-[var(--px500)]">
                   {service.description}
                 </p>
               </div>
@@ -43,7 +43,7 @@ const ServicesSection = () => {
 
           {/* Sticky left column */}
           <div className="md:w-[55%] w-full md:self-start md:sticky md:top-6">
-            <div className="aspect-square">
+            <div className="aspect-square relative bg-black/5">
               <video
                 autoPlay
                 loop

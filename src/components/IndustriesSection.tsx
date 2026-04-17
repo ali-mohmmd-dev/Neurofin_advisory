@@ -32,13 +32,13 @@ const industries = [
 
 const IndustriesSection = () => {
   return (
-    <section id="industries" className="py-10 md:py-24 px-6">
+    <section id="industries" className="py-10 md:py-[var(--px100)] px-6">
       <div className="container mx-auto">
-        <div className="flex flex-col lg:flex-row gap-12">
+        <div className="flex flex-col lg:flex-row gap-12 md:gap-[var(--px100)]">
           {/* Sticky left column */}
-          <div className="md:w-[50%] md:self-start md:sticky md:top-24">
+          <div className="md:w-[calc(50%-var(--px100))] md:self-start md:sticky md:top-24">
 
-            <h2 className="text-4xl md:text-5xl font-medium font-heading text-foreground leading-tight mb-6 max-w-[500px]">
+            <h2 className="sub-heading mb-6 md:max-w-[var(--px500)]">
               Expertise Across Diverse <span className="text-primary">Sectors</span>
             </h2>
             <a
@@ -50,20 +50,20 @@ const IndustriesSection = () => {
           </div>
 
           {/* Right column */}
-          <div className="md:w-[50%] border-l border-line pl-8">
+          <div className="md:w-[calc(50%-var(--px100))] border-l border-line pl-8">
             {industries.map((item, index) => (
               <div
                 key={item.title}
                 className={`py-6 ${index !== 0 ? "border-t border-line" : ""}`}
               >
-                <div className="flex flex-col sm:flex-row sm:items-start gap-3">
-                  <div className="w-full md:w-2/5">
-                    <h3 className="text-lg font-medium font-heading text-foreground whitespace-nowrap">
+                <div className="flex flex-col sm:flex-row sm:items-start gap-3 md:gap-[var(--px30)]">
+                  <div className="w-full md:w-[calc(40%-var(--px15))]">
+                    <h3 className="third-heading">
                       {item.title}
                     </h3>
                   </div>
-                  <div className="w-full md:w-3/5">
-                    <p className="text-md text-muted-foreground leading-relaxed">
+                  <div className="w-full md:w-[calc(60%-var(--px15))]">
+                    <p className="pera">
                       {item.description}
                     </p>
                   </div>

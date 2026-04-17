@@ -1,65 +1,74 @@
 "use client";
 
+import { motion } from "framer-motion";
+import CtaButton from "./CtaButton";
+import StatsBlock from "./StatsBlock";
+
 const HeroSection = () => {
   return (
     <section
       id="home"
-      className="relative h-screen py-24 px-6 flex items-center justify-center supports-[height:100svh]:h-[100svh]"
+      className="relative px-6  overflow-hidden"
     >
+      {/* Background Video */}
       <video
         autoPlay
         loop
         muted
         playsInline
         src="/videos/hero-video.mp4"
-        className="absolute inset-0 w-full h-full object-cover"
+        className="absolute inset-0 w-full h-full object-cover scale-105"
       />
-      <div className="absolute h-full w-full top-0 left-0 z-[10] bg-black/50"></div>
-      <div className="relative z-10 container mx-auto ">
-        <h1 className="text-5xl md:text-[clamp(0px,5.06vw,80px)] font-medium font-heading text-primary-foreground leading-none mb-6 md:mb-2 md:max-w-[var(--px900)]">
-          Your Trusted Partner in{" "}
-          <span className="text-accent-green">Financial Excellence</span>
-        </h1>
-        <div className="flex md:items-center flex-row flex-wrap gap-6 md:gap-10 mt-5 md:mt-10">
-          <div className="gap-2">
-            <p className="text-primary-foreground/80 text-2xl md:text-3xl mb-1">
-              1000
-              <span className="text-accent-green">+</span>
-            </p>
-            <p className="text-primary-foreground/80 text-md md:text-md ">
-              Happy Clients
-            </p>
-          </div>
-          <div className="gap-2 ">
-            <p className="text-primary-foreground/80 text-2xl md:text-3xl mb-1">
-              500
-              <span className="text-accent-green">+</span>
-            </p>
-            <p className="text-primary-foreground/80 text-md ">
-              Successful Registrations
-            </p>
-          </div>
 
-          <div className="gap-2 ">
-            <p className="text-primary-foreground/80 text-2xl mb-1">
-              50
-              <span className="text-accent-green">+</span>
+      {/* Modern Gradient Overlay */}
+      <div className="absolute inset-0 z-[10] bg-black/40 backdrop-blur-[2px]" />
+      <div className="absolute inset-0 z-[11] bg-gradient-to-t from-black via-transparent to-transparent opacity-60" />
+
+      {/* Content */}
+      <div className="relative z-20 container mx-auto text-center pb-[var(--px90)] pt-[var(--px180)] min-h-screen supports-[height:100svh]:min-h-[100svh] justify-center  md:justify-between flex flex-col items-center">
+        <div>
+
+          {/* Animated Headline */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+            className="md:max-w-[var(--px1000)]"
+          >
+            <h1 className="text-4xl md:text-[length:var(--px60)] font-medium font-heading text-primary-foreground leading-[1.1] mb-0">
+              Your Trusted Partner in{" "}
+              <br />
+              <span className="text-primary drop-shadow-[0_0_15px_rgba(37,99,235,0.3)]">
+                Financial Excellence
+              </span>
+            </h1>
+          </motion.div>
+
+          {/* Animated Subheading / CTA */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
+            className="flex flex-col items-center gap-5"
+          >
+            <p className="pera !text-primary-foreground/70 md:max-w-[var(--px600)] text-lg md:text-[length:var(--px18)]">
+              Empowering modern enterprises with precision audit, strategic tax advisory, and holistic financial consulting.
             </p>
-            <p className="text-primary-foreground/80 text-md ">
-              Employees Working
-            </p>
-          </div>
+
+            <CtaButton
+              href="mailto:hello@vertexco.com"
+              label="Schedule a Consultation"
+            />
+          </motion.div>
+
         </div>
-        {/* <a
-          href="#services"
-          className="inline-flex items-center justify-center px-8 py-3.5 text-sm font-medium rounded-full bg-primary text-primary-foreground hover:opacity-90 transition-opacity"
-        >
-          Explore Our Services
-        </a> */}
+
+        {/* Animated Stats Block */}
+        <StatsBlock />
       </div>
+
     </section>
   );
 };
 
 export default HeroSection;
-
